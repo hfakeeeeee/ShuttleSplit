@@ -1,0 +1,53 @@
+name: Deploy ShuttleSplit
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['neon/**', 'README.md']
+  workflow_dispatch:
+    inputs:
+      backend:
+        description: Backend for this release
+        type: choice
+        options: [neon, firebase]
+        default: neon
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: shuttlesplit-pages
+  cancel-in-progress: true
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    env:
+      CI: true
+      REACT_APP_ENABLE_SYSTEM_DIAG: 'true'
+      REACT_APP_FIREBASE_API_KEY: ${{ secrets.REACT_APP_FIREBASE_API_KEY }}
+      REACT_APP_FIREBASE_AUTH_DOMAIN: ${{ secrets.REACT_APP_FIREBASE_AUTH_DOMAIN }}
+      REACT_APP_FIREBASE_PROJECT_ID: ${{ secrets.REACT_APP_FIREBASE_PROJECT_ID }}
+      REACT_APP_FIREBASE_STORAGE_BUCKET: ${{ secrets.REACT_APP_FIREBASE_STORAGE_BUCKET }}
+      REACT_APP_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.REACT_APP_FIREBASE_MESSAGING_SENDER_ID }}
+      REACT_APP_FIREBASE_APP_ID: ${{ secrets.REACT_APP_FIREBASE_APP_ID }}
+      REACT_APP_ADMIN_PASSWORD: ${{ secrets.REACT_APP_ADMIN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --global npm@10.9.3
+      - run: npm ci
+      - run: npm ci --prefix worker
+      - run: npm test -- --watchAll=false --runInBand
+      - run: npm run typecheck --prefix worker
+      - name: Validate Firebase fallback
+        run: npm run build:firebase && node scripts/verify-build.mjs firebase
+      - name: Build Neon production
+        if: inputs.backend != 'firebase'
+        run: npm run build:neon && node scripts/verify-build.mjs neon
+      - name: Publish official site
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build
+          publish_branch: gh-pages

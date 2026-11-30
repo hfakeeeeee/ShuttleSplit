@@ -1,0 +1,8 @@
+{
+ "$schema":"node_modules/wrangler/config-schema.json",
+ "name":"shuttlesplit-api","main":"src/index.ts","compatibility_date":"2026-07-01",
+ "vars":{"ALLOWED_ORIGINS":"https://hfakeeeeee.github.io,http://localhost:3000","FIREBASE_PROJECT_ID":"shuttersplit-cccfe"},
+ "durable_objects":{"bindings":[{"name":"HUB","class_name":"ShuttleHub"}]},
+ "migrations":[{"tag":"v1","new_sqlite_classes":["ShuttleHub"]}],
+ "triggers":{"crons":["0 5 * * *"]}
+}

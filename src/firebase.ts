@@ -1,6 +1,6 @@
 import { initializeApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
-import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged, User, setPersistence, browserLocalPersistence } from 'firebase/auth';
+import { getAuth, signInAnonymously, onAuthStateChanged, User, setPersistence, browserLocalPersistence } from 'firebase/auth';
 
 export type { User };
 
@@ -32,4 +32,4 @@ setPersistence(auth, browserLocalPersistence).then(() => {
   });
 }).catch((err) => {
   console.error('Failed to set persistence:', err);
-}); 
+});

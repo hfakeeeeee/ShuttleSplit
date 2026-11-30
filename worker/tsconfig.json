@@ -1,0 +1,1 @@
+{"compilerOptions":{"target":"ES2022","lib":["ES2022"],"module":"ESNext","moduleResolution":"Bundler","types":["@cloudflare/workers-types"],"strict":true,"noEmit":true,"skipLibCheck":true},"include":["src/**/*.ts","../src/dispatch.ts","../src/types.ts","../src/services/sessionStorage.ts"]}

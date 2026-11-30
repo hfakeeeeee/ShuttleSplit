@@ -194,7 +194,7 @@ const SystemDiagnostics: React.FC<SystemDiagnosticsProps> = ({ onShowNotificatio
             </form>
             <div className="security-badge">
               <i className="fas fa-shield-alt"></i>
-              <span>Secured by Firebase Authentication</span>
+              <span>{process.env.REACT_APP_DATA_BACKEND === 'neon' ? 'Secure server authentication' : 'Secured by Firebase Authentication'}</span>
             </div>
           </div>
         </div>

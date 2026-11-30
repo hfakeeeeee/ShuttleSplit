@@ -9,6 +9,7 @@ const Header: React.FC = () => {
           <div className="logo">
             <i className="fa-solid fa-shuttlecock"></i>
             <h1>ShuttleSplit</h1>
+            {process.env.REACT_APP_DATA_BACKEND === 'neon' && <small>Neon</small>}
           </div>
         </div>
         <div className="header-bottom">

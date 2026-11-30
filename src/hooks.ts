@@ -177,11 +177,13 @@ export const useBillingMonths = () => {
   return { months, saveMonth, deleteMonth };
 };
 
+const defaultAppSettings: AppSettings = { bankName: '', accountNumber: '', accountHolder: '', momoNumber: '', momoQRImage: '' };
+const defaultSessionSettings: SessionSettings = { courtFee: 0, shuttlecockPrice: 0, shuttlecockCount: 0 };
 export const useSettings = () => {
-  const [settings, setSettings] = useState<AppSettings>({ bankName: '', accountNumber: '', accountHolder: '', momoNumber: '', momoQRImage: '' });
+  const [settings, setSettings] = useState<AppSettings>(defaultAppSettings);
 
   useEffect(() => {
-    const unsub = subscribeSettings(setSettings, settings);
+    const unsub = subscribeSettings(setSettings, defaultAppSettings);
     return () => unsub();
   }, []);
 
@@ -195,10 +197,10 @@ export const useSettings = () => {
 };
 
 export const useSessionSettings = () => {
-  const [sessionSettings, setSessionSettings] = useState<SessionSettings>({ courtFee: 0, shuttlecockPrice: 0, shuttlecockCount: 0 });
+  const [sessionSettings, setSessionSettings] = useState<SessionSettings>(defaultSessionSettings);
 
   useEffect(() => {
-    const unsub = subscribeSessionSettings(setSessionSettings, sessionSettings);
+    const unsub = subscribeSessionSettings(setSessionSettings, defaultSessionSettings);
     return () => unsub();
   }, []);
 

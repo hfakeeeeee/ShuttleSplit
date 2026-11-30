@@ -1,5 +1,9 @@
 # ShuttleSplit - Badminton Court Fee Calculator
 
+Production backend migration: see [neon/README.md](neon/README.md) for the
+Neon architecture, data checks, deployment, identity behavior, and fallback.
+The Firebase setup instructions below remain useful for the fallback build.
+
 A modern, luxurious web application for calculating and managing badminton court fees among players. Perfect for badminton clubs and groups who need to split costs fairly.
 
 ## Firebase Setup

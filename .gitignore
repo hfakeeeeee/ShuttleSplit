@@ -3,3 +3,9 @@ node_modules
 build/
 
 .env
+.env.*.local
+.migration/
+worker/node_modules/
+worker/.wrangler/
+.wrangler/
+*.tsbuildinfo

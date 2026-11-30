@@ -1,4 +1,4 @@
-import React, { useState, useMemo, lazy, Suspense } from 'react';
+import React, { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import './App.css';
 import './components/player-styles.css';
 import './components/register-styles.css';
@@ -29,6 +29,12 @@ import { BillingMonth, Player, SessionSettings } from './types';
 const SystemDiagnostics = lazy(() => import('./components/CodeVaultTab'));
 
 const App: React.FC = () => {
+  const [backendError, setBackendError] = useState('');
+  useEffect(() => {
+    const failed = (event: Event) => setBackendError((event as CustomEvent<string>).detail);
+    window.addEventListener('shuttlesplit:backend-error', failed);
+    return () => window.removeEventListener('shuttlesplit:backend-error', failed);
+  }, []);
   const [activeTab, setActiveTab] = useState('summary');
   const [showAppSettings, setShowAppSettings] = useState(false);
   const [activeMonthId, setActiveMonthId] = useState(() => getMonthId());
@@ -171,7 +177,8 @@ const App: React.FC = () => {
         <div className="App">
           <div className="container app-shell">
             <div className="app-topbar">
-            <Header />
+          <Header />
+          {backendError && <div role="alert" style={{padding:16,textAlign:'center',background:'var(--surface-color)'}}>{backendError} <button onClick={() => window.location.reload()}>Try again</button></div>}
 
           {/* Tabs Navigation */}
           <Tabs activeTab={activeTab} onTabChange={handleTabChange} />

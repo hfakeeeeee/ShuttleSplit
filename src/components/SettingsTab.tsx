@@ -102,8 +102,8 @@ const SettingsTab: React.FC<SettingsTabProps> = ({
     }));
   };
   
-  const handleUnlock = () => {
-    if (unlockApp(password)) {
+  const handleUnlock = async () => {
+    if (await unlockApp(password)) {
       setIsPasswordError(false);
       onShowNotification('Settings unlocked successfully', 'success');
     } else {
