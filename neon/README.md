@@ -8,7 +8,8 @@ Neon project for this app. No trial site or paid-plan upgrade is used.
 ## Target and data
 
 Project `purple-firefly-76091418` (ShuttleSplit), AWS Singapore, PostgreSQL 18.
-The initial branch is named `production`; `target.json` pins the actual endpoint.
+The default branch is `production` (`br-little-shape-bijeudfd`);
+`target.json` pins the actual endpoint.
 Cloudflare Worker `shuttlesplit-api` holds the database URL and server secrets.
 The browser receives only the public API URL. The SQL schema is private, RLS
 enabled, and has no public grants or browser Data API.
@@ -86,9 +87,10 @@ to `main`; manual dispatch can select `firebase`. GitHub repository secrets
 contain the encrypted existing Firebase configuration for this fallback.
 The previous published branch revision remains in Git history.
 
-After the official release is verified, back up Neon, apply
-`node scripts/firebase-source-lock.mjs freeze`, export Firebase again, and
-compare. This changes write rules only, preserving reads and source records.
+After official-site verification, Neon was backed up and
+`node scripts/firebase-source-lock.mjs freeze` was applied. The post-lock
+Firebase export still compares exactly against Neon. This changed write rules
+only, preserving reads and source records.
 Rules backup and original release ID are ignored private artifacts.
 
 Firebase and Neon are not bidirectionally synchronized. Before fallback, reconcile
@@ -112,3 +114,19 @@ node --env-file=.env.migration.local scripts/test-browser.mjs
 For browser verification, the default URL is localhost; set `SHUTTLE_TEST_BASE`
 to the official URL to test the published build. These live tests require the
 ignored Worker secret file and clean up only their generated fixtures.
+
+## Production result
+
+Release commit: `d3d05f174e827adbeb455b7fa1d66d3bdaf91e3b`.
+[Successful deployment workflow](https://github.com/hfakeeeeee/ShuttleSplit/actions/runs/46471465452).
+Published `gh-pages` commit: `aa17d6e57d8a6cc2756fe55cc60d9ef347c0bdd5`.
+Previous `gh-pages` commit: `c313af22646733718a0b3c5417886590fb0e4701`.
+
+The official HTML and Neon JavaScript return HTTP 200. All three existing QR
+images return HTTP 200. The two-browser write/realtime/reload/lock test passed
+on the official site with zero Firebase requests and no uncaught browser errors.
+Its temporary team and editor sessions were removed. The existing source
+documents and account mappings compare exactly after source locking.
+Diagnostics login with the user's real password has not been exercised;
+the identity provider was reachable and rejected an intentionally invalid
+password, while the API denied unauthenticated access to diagnostics data.
